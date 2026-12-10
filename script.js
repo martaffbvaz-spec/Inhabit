@@ -167,6 +167,62 @@ async function deleteImageFromDatabase(id) {
   });
 }
 
+async function deleteCollectionItem(itemId) {
+  const item = collection.find(
+    entry => String(entry.id) === String(itemId)
+  );
+
+  if (!item) return;
+
+  const confirmed = confirm(
+    `Queres eliminar "${item.name}" da tua coleção?`
+  );
+
+  if (!confirmed) return;
+
+  const previousCollection = collection;
+  const previousObjects = objects;
+
+  collection = collection.filter(
+    entry => String(entry.id) !== String(itemId)
+  );
+
+  objects = objects.filter(
+    obj => String(obj.itemId) !== String(itemId)
+  );
+
+  if (!objects.some(obj => obj.id === selectedId)) {
+    selectedId = null;
+  }
+
+  if (!saveData()) {
+    collection = previousCollection;
+    objects = previousObjects;
+    renderCollection();
+    renderObjects();
+    return;
+  }
+
+  renderCollection();
+  renderObjects();
+
+  try {
+    await deleteImageFromDatabase(itemId);
+
+    if (
+      typeof item.src === "string" &&
+      item.src.startsWith("blob:")
+    ) {
+      URL.revokeObjectURL(item.src);
+    }
+  } catch (error) {
+    console.error("Could not delete image:", error);
+    alert(
+      "O objeto foi removido, mas não foi possível eliminar a imagem guardada."
+    );
+  }
+}
+
 
 let objects = [];
 let collection = [];
