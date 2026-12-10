@@ -1429,21 +1429,32 @@ body.show-editor {
 
 /* OBJECTS — ÁREA DE OBJETOS AMONTOADOS */
 
+
+/* OBJECTS — FREE SCATTERED ARCHIVE */
+
 .objects-archive {
   position: relative;
   width: 100%;
-  min-height: 650px;
-  margin-top: 40px;
+  min-height: 850px;
+  margin-top: 60px;
   overflow: visible;
 }
 
 .objects-archive-item {
   position: absolute;
-  bottom: 0;
-  transform-origin: center bottom;
-  cursor: pointer;
-  will-change: transform;
+  transform-origin: center center;
+  cursor: grab;
+  will-change: transform, left, top;
+  transition:
+    left 1s ease,
+    top 1s ease,
+    transform 1s ease;
 }
+
+.objects-archive-item:active {
+  cursor: grabbing;
+}
+
 
 /* INHABIT — PERSONAL ACCOUNT */
 
