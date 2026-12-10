@@ -1166,22 +1166,18 @@ function renderObjectsArchive() {
 
 const landingPage = document.getElementById("landingPage");
 
-// Criar ligação OBJECTS no menu da HOME
-const landingNav = document.querySelector(".landing-nav");
 
-if (landingNav && objectsPage) {
-  const objectsLink = document.createElement("a");
-  objectsLink.href = "#objects";
-  objectsLink.textContent = "OBJECTS";
-  landingNav.appendChild(objectsLink);
+const objectsLink = document.getElementById("navObjects");
 
+if (objectsLink && objectsPage) {
   objectsLink.addEventListener("click", function(event) {
     event.preventDefault();
 
     document.body.classList.remove("show-editor");
     landingPage.style.display = "none";
     objectsPage.hidden = false;
-renderObjectsArchive();
+
+    renderObjectsArchive();
     window.scrollTo(0, 0);
   });
 }
