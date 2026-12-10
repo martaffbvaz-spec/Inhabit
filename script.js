@@ -1104,6 +1104,61 @@ if (homeLogo) {
 ===================================== */
 
 const objectsPage = document.getElementById("objectsPage");
+
+function renderObjectsArchive() {
+  const archive = document.getElementById("objectsArchive");
+
+  if (!archive) return;
+
+  archive.innerHTML = "";
+
+  const archiveItems = collection.filter(item =>
+    item.category !== "wallpaper" && item.src
+  );
+
+  archiveItems.forEach((item, index) => {
+    const element = document.createElement("div");
+    element.className = "objects-archive-item";
+
+    const image = document.createElement("img");
+    image.src = item.src;
+    image.alt = item.name;
+
+    image.style.width = "100%";
+    image.style.height = "180px";
+    image.style.objectFit = "contain";
+    image.draggable = false;
+
+    const label = document.createElement("span");
+    label.textContent = item.name;
+
+    label.style.display = "block";
+    label.style.textAlign = "center";
+    label.style.fontSize = "11px";
+    label.style.marginTop = "8px";
+
+    const positions = [
+      { left: "5%", top: "8%", rotate: -9 },
+      { left: "32%", top: "22%", rotate: 7 },
+      { left: "65%", top: "5%", rotate: -5 },
+      { left: "17%", top: "48%", rotate: 6 },
+      { left: "49%", top: "55%", rotate: -8 },
+      { left: "77%", top: "43%", rotate: 10 }
+    ];
+
+    const position = positions[index % positions.length];
+
+    element.style.width = "170px";
+    element.style.left = position.left;
+    element.style.top = position.top;
+    element.style.transform =
+      `rotate(${position.rotate}deg)`;
+
+    element.append(image, label);
+    archive.appendChild(element);
+  });
+}
+
 const landingPage = document.getElementById("landingPage");
 
 // Criar ligação OBJECTS no menu da HOME
@@ -1121,7 +1176,7 @@ if (landingNav && objectsPage) {
     document.body.classList.remove("show-editor");
     landingPage.style.display = "none";
     objectsPage.hidden = false;
-
+renderObjectsArchive();
     window.scrollTo(0, 0);
   });
 }
