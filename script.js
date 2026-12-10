@@ -454,12 +454,17 @@ function renderCollection() {
       `Delete ${item.name}`
     );
 
-   deleteButton.addEventListener("click", event => {
-  event.stopPropagation();
-  alert("O botão X está a funcionar!");
-  deleteCollectionItem(item.id);
-});
+    deleteButton.addEventListener("click", event => {
+      event.stopPropagation();
+      deleteCollectionItem(item.id);
+    });
 
+    wrapper.append(button, deleteButton);
+    collectionGrid.appendChild(wrapper);
+  });
+
+  importActions.hidden = false;
+}
 
 
 /* ========================================
@@ -1198,4 +1203,5 @@ document.getElementById("objectsMySpace")
     objectsPage.hidden = true;
     landingPage.style.display = "";
     enterMySpace();
-  });
+  }); 
+
