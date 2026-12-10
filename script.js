@@ -136,7 +136,45 @@ async function getImageFromDatabase(id) {
     };
   });
 }
+async function deleteImageFromDatabase(id) {
+  const database = await openImageDatabase();
 
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(
+      IMAGE_STORE,
+      "readwrite"
+    );
+
+    const store = transaction.objectStore(IMAGE_STORE);
+
+    store.delete(String(id));
+
+    transaction.oncomplete = () => {
+      database.close();
+      resolve();
+    };
+
+    transaction.onerror = () => {
+      const error = transaction.error;
+      database.close();
+
+      reject(
+        error ||
+        new Error("Could not delete image.")
+      );
+    };
+
+    transaction.onabort = () => {
+      const error = transaction.error;
+      database.close();
+
+      reject(
+        error ||
+        new Error("Image deletion was cancelled.")
+      );
+    };
+  });
+}
 
 let objects = [];
 let collection = [];
