@@ -424,58 +424,53 @@ function renderCollection() {
       : "your collection is empty.";
   }
 
-  items.forEach(item => {
-    const button = document.createElement("button");
-    button.className = "collection-item";
-    button.type = "button";
+  
+  const wrapper = document.createElement("div");
+  wrapper.className = "collection-item-wrapper";
 
-    const image = document.createElement("img");
-    image.src = item.src;
-    image.alt = item.name;
+  const button = document.createElement("button");
+  button.className = "collection-item";
+  button.type = "button";
 
-    const label = document.createElement("span");
-    label.textContent = item.name;
+  const image = document.createElement("img");
+  image.src = item.src;
+  image.alt = item.name;
 
-    button.append(image, label);
+  const label = document.createElement("span");
+  label.textContent = item.name;
 
-    button.addEventListener("click", () => {
-      if (activeCategory === "wallpaper") {
-        canvas.style.backgroundImage =
-          `url("${item.src}")`;
-        canvas.style.backgroundSize = "cover";
-        canvas.style.backgroundPosition = "center";
-        saveWallpaper(item.id);
-      } else {
-        addObject(item);
-      }
+  button.append(image, label);
 
-      setMenuOpen(false);
-    });
+  button.addEventListener("click", () => {
+    if (activeCategory === "wallpaper") {
+      canvas.style.backgroundImage =
+        `url("${item.src}")`;
+      canvas.style.backgroundSize = "cover";
+      canvas.style.backgroundPosition = "center";
+      saveWallpaper(item.id);
+    } else {
+      addObject(item);
+    }
 
-    collectionGrid.appendChild(button);
+    setMenuOpen(false);
   });
 
-  importActions.hidden = false;
-}
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "collection-delete";
+  deleteButton.type = "button";
+  deleteButton.textContent = "×";
+  deleteButton.setAttribute(
+    "aria-label",
+    `Delete ${item.name}`
+  );
 
-document.getElementById("uploadBtn").addEventListener(
-  "click",
-  () => imageInput.click()
-);
+  deleteButton.addEventListener("click", event => {
+    event.stopPropagation();
+    deleteCollectionItem(item.id);
+  });
 
-document.getElementById("cameraBtn").addEventListener(
-  "click",
-  () => cameraInput.click()
-);
-
-imageInput.addEventListener("change", event => {
-  handleImageUpload(event.target.files?.[0]);
-  event.target.value = "";
-});
-
-cameraInput.addEventListener("change", event => {
-  handleImageUpload(event.target.files?.[0]);
-  event.target.value = "";
+  wrapper.append(button, deleteButton);
+  collectionGrid.appendChild(wrapper);
 });
 
 
