@@ -136,104 +136,8 @@ async function getImageFromDatabase(id) {
     };
   });
 }
-async function deleteImageFromDatabase(id) {
-  const database = await openImageDatabase();
 
-  return new Promise((resolve, reject) => {
-    const transaction = database.transaction(
-      IMAGE_STORE,
-      "readwrite"
-    );
 
-    const store = transaction.objectStore(IMAGE_STORE);
-
-    store.delete(String(id));
-
-    transaction.oncomplete = () => {
-      database.close();
-      resolve();
-    };
-
-    transaction.onerror = () => {
-      const error = transaction.error;
-      database.close();
-
-      reject(
-        error ||
-        new Error("Could not delete image.")
-      );
-    };
-
-    transaction.onabort = () => {
-      const error = transaction.error;
-      database.close();
-
-      reject(
-        error ||
-        new Error("Image deletion was cancelled.")
-      );
-    };
-  });
-}
-async function deleteCollectionItem(itemId) {
-  const item = collection.find(
-    entry => String(entry.id) === String(itemId)
-  );
-
-  if (!item) return;
-
-  const confirmed = confirm(
-    `Queres eliminar "${item.name}" da tua coleção?`
-  );
-
-  if (!confirmed) return;
-
-  const previousCollection = collection;
-  const previousObjects = objects;
-
-  collection = collection.filter(
-    entry => String(entry.id) !== String(itemId)
-  );
-
-  objects = objects.filter(
-    obj => String(obj.itemId) !== String(itemId)
-  );
-
-  if (!objects.some(obj => obj.id === selectedId)) {
-    selectedId = null;
-  }
-
-  if (!saveData()) {
-    collection = previousCollection;
-    objects = previousObjects;
-
-    renderCollection();
-    renderObjects();
-    return;
-  }
-
-  renderCollection();
-  renderObjects();
-
-  try {
-    await deleteImageFromDatabase(itemId);
-
-    if (
-      typeof item.src === "string" &&
-      item.src.startsWith("blob:")
-    ) {
-      URL.revokeObjectURL(item.src);
-    }
-
-  } catch (error) {
-    console.error("Could not delete image:", error);
-
-    alert(
-      "O objeto foi removido da coleção, " +
-      "mas não foi possível eliminar a imagem guardada."
-    );
-  }
-}
 let objects = [];
 let collection = [];
 let selectedId = null;
@@ -471,6 +375,35 @@ function renderCollection() {
 
   wrapper.append(button, deleteButton);
   collectionGrid.appendChild(wrapper);
+});
+
+      setMenuOpen(false);
+    }
+
+    collectionGrid.appendChild(button);
+  ;
+
+  importActions.hidden = false;
+
+
+document.getElementById("uploadBtn").addEventListener(
+  "click",
+  () => imageInput.click()
+);
+
+document.getElementById("cameraBtn").addEventListener(
+  "click",
+  () => cameraInput.click()
+);
+
+imageInput.addEventListener("change", event => {
+  handleImageUpload(event.target.files?.[0]);
+  event.target.value = "";
+});
+
+cameraInput.addEventListener("change", event => {
+  handleImageUpload(event.target.files?.[0]);
+  event.target.value = "";
 });
 
 
