@@ -454,17 +454,11 @@ function renderCollection() {
       `Delete ${item.name}`
     );
 
-    deleteButton.addEventListener("click", event => {
-      event.stopPropagation();
-      deleteCollectionItem(item.id);
-    });
-
-    wrapper.append(button, deleteButton);
-    collectionGrid.appendChild(wrapper);
-  });
-
-  importActions.hidden = false;
-}
+   deleteButton.addEventListener("click", event => {
+  event.stopPropagation();
+  alert("O botão X está a funcionar!");
+  deleteCollectionItem(item.id);
+});
 
 
 
