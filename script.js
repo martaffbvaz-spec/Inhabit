@@ -292,12 +292,12 @@ document.querySelectorAll(".category-btn").forEach(
    COLEÇÃO PESSOAL
 ======================================== */
 
+
 function renderCollection() {
   collectionGrid.innerHTML = "";
 
   if (!activeCategory) {
-    collectionMessage.textContent =
-      "select a category.";
+    collectionMessage.textContent = "select a category.";
     importActions.hidden = true;
     return;
   }
@@ -329,87 +329,57 @@ function renderCollection() {
   }
 
   items.forEach(item => {
-  const wrapper = document.createElement("div");
-  wrapper.className = "collection-item-wrapper";
+    const wrapper = document.createElement("div");
+    wrapper.className = "collection-item-wrapper";
 
-  const button = document.createElement("button");
-  button.className = "collection-item";
-  button.type = "button";
+    const button = document.createElement("button");
+    button.className = "collection-item";
+    button.type = "button";
 
-  const image = document.createElement("img");
-  image.src = item.src;
-  image.alt = item.name;
+    const image = document.createElement("img");
+    image.src = item.src;
+    image.alt = item.name;
 
-  const label = document.createElement("span");
-  label.textContent = item.name;
+    const label = document.createElement("span");
+    label.textContent = item.name;
 
-  button.append(image, label);
+    button.append(image, label);
 
-  button.addEventListener("click", () => {
-    if (activeCategory === "wallpaper") {
-      canvas.style.backgroundImage =
-        `url("${item.src}")`;
-      canvas.style.backgroundSize = "cover";
-      canvas.style.backgroundPosition = "center";
-      saveWallpaper(item.id);
-    } else {
-      addObject(item);
-    }
-
-    setMenuOpen(false);
-  });
-
-  const deleteButton = document.createElement("button");
-  deleteButton.className = "collection-delete";
-  deleteButton.type = "button";
-  deleteButton.textContent = "×";
-  deleteButton.setAttribute(
-    "aria-label",
-    `Delete ${item.name}`
-  );
-
-  deleteButton.addEventListener("click", event => {
-    event.stopPropagation();
-    deleteCollectionItem(item.id);
-  });
-
-  wrapper.append(button, deleteButton);
-  collectionGrid.appendChild(wrapper);
-});
+    button.addEventListener("click", () => {
+      if (activeCategory === "wallpaper") {
+        canvas.style.backgroundImage =
+          `url("${item.src}")`;
+        canvas.style.backgroundSize = "cover";
+        canvas.style.backgroundPosition = "center";
+        saveWallpaper(item.id);
+      } else {
+        addObject(item);
+      }
 
       setMenuOpen(false);
-    }
+    });
 
-    collectionGrid.appendChild(button);
-  ;
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "collection-delete";
+    deleteButton.type = "button";
+    deleteButton.textContent = "×";
+    deleteButton.setAttribute(
+      "aria-label",
+      `Delete ${item.name}`
+    );
+
+    deleteButton.addEventListener("click", event => {
+      event.stopPropagation();
+      deleteCollectionItem(item.id);
+    });
+
+    wrapper.append(button, deleteButton);
+    collectionGrid.appendChild(wrapper);
+  });
 
   importActions.hidden = false;
+}
 
-
-document.getElementById("uploadBtn").addEventListener(
-  "click",
-  () => imageInput.click()
-);
-
-document.getElementById("cameraBtn").addEventListener(
-  "click",
-  () => cameraInput.click()
-);
-
-imageInput.addEventListener("change", event => {
-  handleImageUpload(event.target.files?.[0]);
-  event.target.value = "";
-});
-
-cameraInput.addEventListener("change", event => {
-  handleImageUpload(event.target.files?.[0]);
-  event.target.value = "";
-});
-
-
-/* ========================================
-   IMPORTAR E RECORTAR IMAGENS
-======================================== */
 
 
 /* ========================================
