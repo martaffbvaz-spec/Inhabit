@@ -424,7 +424,7 @@ function renderCollection() {
       : "your collection is empty.";
   }
 
-  
+  items.forEach(item => {
   const wrapper = document.createElement("div");
   wrapper.className = "collection-item-wrapper";
 
