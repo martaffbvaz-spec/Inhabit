@@ -1108,7 +1108,6 @@ if (homeLogo) {
    INHABIT — PÁGINA OBJECTS
 ===================================== */
 
-const objectsPage = document.getElementById("objectsPage");
 
 function renderObjectsArchive() {
   const archive = document.getElementById("objectsArchive");
@@ -1121,6 +1120,8 @@ function renderObjectsArchive() {
     item.category !== "wallpaper" && item.src
   );
 
+  const rotations = [-9, 7, -5, 6, -8, 10, -4, 8];
+
   archiveItems.forEach((item, index) => {
     const element = document.createElement("div");
     element.className = "objects-archive-item";
@@ -1128,76 +1129,75 @@ function renderObjectsArchive() {
     const image = document.createElement("img");
     image.src = item.src;
     image.alt = item.name;
+    image.draggable = false;
 
     image.style.width = "100%";
     image.style.height = "180px";
     image.style.objectFit = "contain";
-    image.draggable = false;
-
-    const label = document.createElement("span");
-    label.textContent = item.name;
-
-    label.style.display = "block";
-    label.style.textAlign = "center";
-    label.style.fontSize = "11px";
-    label.style.marginTop = "8px";
-
-    const positions = [
-      { left: "5%", top: "8%", rotate: -9 },
-      { left: "32%", top: "22%", rotate: 7 },
-      { left: "65%", top: "5%", rotate: -5 },
-      { left: "17%", top: "48%", rotate: 6 },
-      { left: "49%", top: "55%", rotate: -8 },
-      { left: "77%", top: "43%", rotate: 10 }
-    ];
-
-    const position = positions[index % positions.length];
 
     element.style.width = "170px";
-    element.style.left = position.left;
-    element.style.top = position.top;
-    element.style.transform =
-      `rotate(${position.rotate}deg)`;
+    element.style.position = "absolute";
+    element.style.touchAction = "none";
 
-    element.append(image, label);
+    const columns = Math.max(
+      1,
+      Math.floor((archive.clientWidth - 30) / 210)
+    );
+
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const columnWidth = archive.clientWidth / columns;
+
+    const left = column * columnWidth + 10 + (index % 3) * 12;
+    const top = 25 + row * 210 + (index % 2) * 25;
+
+    element.style.left = `${left}px`;
+    element.style.top = `${top}px`;
+    element.style.transform = `rotate(${rotations[index % rotations.length]}deg)`;
+
+    element.appendChild(image);
     archive.appendChild(element);
+
+    element.addEventListener("pointerdown", event => {
+      if (event.button !== 0) return;
+
+      event.preventDefault();
+
+      const startX = event.clientX;
+      const startY = event.clientY;
+
+      const originalLeft = parseFloat(element.style.left);
+      const originalTop = parseFloat(element.style.top);
+
+      element.setPointerCapture(event.pointerId);
+
+      function move(e) {
+        const newLeft = Math.max(
+          0,
+          Math.min(
+            archive.clientWidth - element.offsetWidth,
+            originalLeft + e.clientX - startX
+          )
+        );
+
+        const newTop = Math.max(
+          0,
+          originalTop + e.clientY - startY
+        );
+
+        element.style.left = `${newLeft}px`;
+        element.style.top = `${newTop}px`;
+      }
+
+      function stop() {
+        element.removeEventListener("pointermove", move);
+        element.removeEventListener("pointerup", stop);
+        element.removeEventListener("pointercancel", stop);
+      }
+
+      element.addEventListener("pointermove", move);
+      element.addEventListener("pointerup", stop);
+      element.addEventListener("pointercancel", stop);
+    });
   });
 }
-
-const landingPage = document.getElementById("landingPage");
-
-
-const objectsLink = document.getElementById("navObjects");
-
-if (objectsLink && objectsPage) {
-  objectsLink.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    document.body.classList.remove("show-editor");
-    landingPage.style.display = "none";
-    objectsPage.hidden = false;
-
-    renderObjectsArchive();
-    window.scrollTo(0, 0);
-  });
-}
-
-// Voltar da página OBJECTS para a HOME
-document.getElementById("objectsHome")
-  ?.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    objectsPage.hidden = true;
-    landingPage.style.display = "";
-
-    window.scrollTo(0, 0);
-  });
-
-// Entrar no MY SPACE a partir de OBJECTS
-document.getElementById("objectsMySpace")
-  ?.addEventListener("click", function() {
-    objectsPage.hidden = true;
-    landingPage.style.display = "";
-    enterMySpace();
-  }); 
-
