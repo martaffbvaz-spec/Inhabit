@@ -1231,3 +1231,36 @@ function tidyObjectsArchive() {
 
 document.getElementById("tidyObjects")
   ?.addEventListener("click", tidyObjectsArchive);
+  const landingPage = document.getElementById("landingPage");
+const objectsPage = document.getElementById("objectsPage");
+const objectsLink = document.getElementById("navObjects");
+
+if (objectsLink && objectsPage && landingPage) {
+  objectsLink.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    document.body.classList.remove("show-editor");
+    landingPage.style.display = "none";
+    objectsPage.hidden = false;
+
+    renderObjectsArchive();
+
+    window.scrollTo(0, 0);
+  });
+}
+
+document.getElementById("objectsHome")?.addEventListener("click", function(event) {
+  event.preventDefault();
+
+  objectsPage.hidden = true;
+  landingPage.style.display = "";
+
+  window.scrollTo(0, 0);
+});
+
+document.getElementById("objectsMySpace")?.addEventListener("click", function() {
+  objectsPage.hidden = true;
+  landingPage.style.display = "";
+
+  enterMySpace();
+});
