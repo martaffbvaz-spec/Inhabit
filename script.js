@@ -1201,3 +1201,33 @@ function renderObjectsArchive() {
     });
   });
 }
+function tidyObjectsArchive() {
+  const archive = document.getElementById("objectsArchive");
+
+  if (!archive) return;
+
+  const items = archive.querySelectorAll(".objects-archive-item");
+
+  const columns = Math.max(
+    1,
+    Math.floor(archive.clientWidth / 220)
+  );
+
+  items.forEach((element, index) => {
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const columnWidth = archive.clientWidth / columns;
+
+    element.style.left =
+      `${column * columnWidth + (columnWidth - element.offsetWidth) / 2}px`;
+
+    element.style.top = `${30 + row * 220}px`;
+    element.style.transform = "rotate(0deg)";
+  });
+
+  archive.style.minHeight =
+    `${Math.max(850, Math.ceil(items.length / columns) * 220 + 100)}px`;
+}
+
+document.getElementById("tidyObjects")
+  ?.addEventListener("click", tidyObjectsArchive);
