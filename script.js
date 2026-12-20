@@ -585,6 +585,42 @@ async function handleImageUpload(file) {
     );
   }
 }
+
+/* ========================================
+   LIGAR BOTÕES DE IMPORTAÇÃO DE IMAGENS
+======================================== */
+
+const uploadBtn = document.getElementById("uploadBtn");
+const cameraBtn = document.getElementById("cameraBtn");
+
+uploadBtn.addEventListener("click", () => {
+  imageInput.click();
+});
+
+cameraBtn.addEventListener("click", () => {
+  cameraInput.click();
+});
+
+imageInput.addEventListener("change", async () => {
+  const file = imageInput.files[0];
+
+  if (file) {
+    await handleImageUpload(file);
+  }
+
+  imageInput.value = "";
+});
+
+cameraInput.addEventListener("change", async () => {
+  const file = cameraInput.files[0];
+
+  if (file) {
+    await handleImageUpload(file);
+  }
+
+  cameraInput.value = "";
+});
+
 /* ========================================
    WALLPAPER
 ======================================== */
