@@ -498,11 +498,12 @@ async function handleImageUpload(file) {
   "PLEASE WAIT — YOUR IMAGE IS LOADING...";
 collectionMessage.hidden = false;
 importActions.hidden = true;
-await new Promise(resolve =>
-  requestAnimationFrame(() =>
-    requestAnimationFrame(resolve)
-  )
-);
+await new Promise(resolve => {
+  requestAnimationFrame(() => {
+    setTimeout(resolve, 100);
+  });
+});
+
   // Remover o fundo apenas de objetos e plantas.
 
   if (category !== "wallpaper") {
