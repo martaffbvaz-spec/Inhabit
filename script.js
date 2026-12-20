@@ -345,16 +345,6 @@ function setMenuOpen(open) {
     "aria-expanded",
     String(open)
   );
-
-  if (open) {
-    collectionMessage.textContent =
-      "TESTE — O MENU ESTÁ ABERTO";
-
-    collectionMessage.style.display = "block";
-    collectionMessage.style.background = "yellow";
-    collectionMessage.style.color = "black";
-    collectionMessage.style.padding = "20px";
-  }
 }
 
 menuToggle.addEventListener("click", () => {
