@@ -487,7 +487,7 @@ async function handleImageUpload(file) {
  collectionMessage.textContent =
   "PLEASE WAIT — YOUR IMAGE IS LOADING...";
 collectionMessage.hidden = false;
-importActions.hidden = true;
+importActions.hidden = false;
 await new Promise(resolve => {
   requestAnimationFrame(() => {
     setTimeout(resolve, 100);
