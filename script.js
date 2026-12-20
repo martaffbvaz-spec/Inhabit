@@ -485,13 +485,13 @@ async function handleImageUpload(file) {
   let imageFile = file;
 
   collectionMessage.textContent =
-    "preparing your image...";
+  "Your image is loading. This may take a few seconds...";
 
   // Remover o fundo apenas de objetos e plantas.
 
   if (category !== "wallpaper") {
     collectionMessage.textContent =
-      "removing background...";
+  "Removing background... This may take a few seconds. Please wait.";
 
     try {
       if (typeof window.removeImageBackground !== "function") {
@@ -533,7 +533,7 @@ async function handleImageUpload(file) {
   }
 
   collectionMessage.textContent =
-    "saving to your collection...";
+  "Almost there! Saving your image...";
 
   const item = {
     id: nextItemId,
