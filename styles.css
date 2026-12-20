@@ -268,11 +268,17 @@ body.entered .workspace {
 }
 
 #collectionMessage {
+  display: block;
+  width: 100%;
   margin: 0 0 14px;
+  padding: 10px 12px;
   color: var(--grey);
+  background: #f5f4f0;
   font-size: 11px;
-  line-height: 1.5;
+  line-height: 1.6;
+  text-align: center;
 }
+
 
 .collection-grid {
   display: grid;
