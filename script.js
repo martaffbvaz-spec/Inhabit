@@ -484,8 +484,10 @@ async function handleImageUpload(file) {
 
   let imageFile = file;
 
-  collectionMessage.textContent =
-  "Your image is loading. This may take a few seconds...";
+ collectionMessage.textContent =
+  "PLEASE WAIT — YOUR IMAGE IS LOADING...";
+collectionMessage.hidden = false;
+importActions.hidden = true;
 
   // Remover o fundo apenas de objetos e plantas.
 
